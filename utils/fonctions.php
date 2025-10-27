@@ -37,6 +37,8 @@ function InsertContact($nom, $titre, $message){
     global $db;
     $stm = $db->prepare("INSERT INTO contact (nom,titre,message) VALUES (?, ?, ? )");
     $stm->execute([$nom,$titre,$message]);
+    $stm = null;
+    $db = null;
 }
 function DeleteContact($id){
     global $db;
